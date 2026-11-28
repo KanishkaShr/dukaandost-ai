@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101812" />
+  <meta name="description" content="DukaanDost AI — a voice-first business companion for India's small shops." />
+  <title>DukaanDost AI — Your shop, in your voice</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="DukaanDost home">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span><b>dukaan<span>dost</span></b><small>YOUR BUSINESS SAATHI</small></span>
+      </a>
+      <div class="shop-switcher">
+        <div class="shop-avatar">K</div>
+        <div><strong>Krishna General Store</strong><small>Bhopal, Madhya Pradesh</small></div>
+        <span class="chevron">⌄</span>
+      </div>
+      <p class="nav-label">WORKSPACE</p>
+      <nav class="nav">
+        <button class="nav-item active" data-view="overview"><span class="nav-icon">⌂</span> Overview</button>
+        <button class="nav-item" data-view="sales"><span class="nav-icon">↗</span> Sales <span class="nav-count" id="salesNavCount">0</span></button>
+        <button class="nav-item" data-view="expenses"><span class="nav-icon">↙</span> Expenses</button>
+        <button class="nav-item" data-view="udhaar"><span class="nav-icon">◎</span> Udhaar book</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="voice-tip">
+          <div class="tip-icon">✦</div>
+          <b>Your shop, your language.</b>
+          <p>Speak naturally in Hindi or Hinglish. We'll help organise the numbers.</p>
+          <button id="tryVoiceSide" class="text-button">Try voice assistant <span>→</span></button>
+        </div>
+        <div class="profile">
+          <div class="profile-avatar">KS</div>
+          <div><strong>Shop owner</strong><small>Local demo account</small></div>
+          <button id="settingsBtn" class="more-btn" aria-label="Settings">•••</button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Open menu">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <b id="breadcrumbCurrent">Overview</b></div>
+        <div class="top-actions">
+          <span class="today-label" id="todayLabel"></span>
+          <button class="icon-button" id="exportBtn" title="Export transactions" aria-label="Export transactions">⇩</button>
+          <button class="primary-button top-add" id="quickAddBtn">＋ <span>Add entry</span></button>
+        </div>
+      </header>
+
+      <section class="content">
+        <div class="welcome-row">
+          <div>
+            <p class="eyebrow">SATURDAY, YOUR SHOP IS LOOKING GOOD</p>
+            <h1 id="pageTitle">Good morning, shopkeeper <span>✦</span></h1>
+            <p class="subheading" id="pageSubtitle">Here's what's happening at Krishna General Store today.</p>
+          </div>
+          <div class="date-chip"><span class="live-dot"></span> Your local business overview</div>
+        </div>
+
+        <section class="voice-panel">
+          <div class="voice-panel-copy">
+            <div class="voice-kicker"><span class="sparkle">✦</span> YOUR VOICE-POWERED ASSISTANT</div>
+            <h2>Bas bolo. <em>Hisab ho jayega.</em></h2>
+            <p>Record a sale, add an expense or update udhaar — just say it in your own words.</p>
+            <div class="voice-controls">
+              <button class="mic-button" id="micBtn" aria-label="Start voice input"><span class="mic-glyph">●</span><span class="mic-waves"></span></button>
+              <div class="voice-instruction"><b id="micStatus">Tap to speak</b><small>Hindi · Hinglish · English</small></div>
+              <span class="voice-or">OR</span>
+              <button class="outline-light-button" id="typeCommandBtn">Type a command <span>↗</span></button>
+            </div>
+          </div>
+          <div class="voice-art" aria-hidden="true">
+            <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+            <div class="voice-core"><span>✦</span></div>
+            <div class="sound-bar bar-a"></div><div class="sound-bar bar-b"></div><div class="sound-bar bar-c"></div>
+            <div class="floating-note note-one">₹ 500 <small>SALE</small></div>
+            <div class="floating-note note-two">नमस्ते! <small>I'm listening</small></div>
+          </div>
+        </section>
+
+        <div class="command-examples">
+          <span>TRY SAYING</span>
+          <button class="example-command" data-command="Aaj 500 rupaye ki sales hui">“Aaj 500 rupaye ki sales hui”</button>
+          <button class="example-command" data-command="Dukaan ka 200 rupaye bijli bill expense">“200 rupaye bijli bill expense”</button>
+          <button class="example-command" data-command="Ramesh ko 300 rupaye udhaar diya">“Ramesh ko 300 rupaye udhaar diya”</button>
+        </div>
+
+        <div class="section-heading">
+          <div><h2>Business snapshot</h2><p>Your numbers at a glance</p></div>
+          <button class="period-select" id="periodLabel">Today <span>⌄</span></button>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card sales-stat">
+            <div class="stat-top"><span class="stat-icon">↗</span><span class="stat-label">TOTAL SALES</span><span class="stat-menu">•••</span></div>
+            <div class="stat-value" id="totalSales">₹0</div>
+            <div class="stat-foot"><span class="stat-indicator">↗</span> Money coming into your shop</div>
+            <div class="stat-sparkline"><i style="height:28%"></i><i style="height:42%"></i><i style="height:35%"></i><i style="height:60%"></i><i style="height:49%"></i><i style="height:80%"></i><i style="height:68%"></i><i style="height:100%"></i></div>
+          </article>
+          <article class="stat-card expense-stat">
+            <div class="stat-top"><span class="stat-icon">↙</span><span class="stat-label">TOTAL EXPENSES</span><span class="stat-menu">•••</span></div>
+            <div class="stat-value" id="totalExpenses">₹0</div>
+            <div class="stat-foot">Money spent by your shop</div>
+            <div class="stat-sparkline muted"><i style="height:50%"></i><i style="height:30%"></i><i style="height:60%"></i><i style="height:45%"></i><i style="height:75%"></i><i style="height:55%"></i><i style="height:38%"></i><i style="height:65%"></i></div>
+          </article>
+          <article class="stat-card profit-stat">
+            <div class="stat-top"><span class="stat-icon">◈</span><span class="stat-label">NET CASH FLOW</span><span class="stat-menu">•••</span></div>
+            <div class="stat-value" id="netCash">₹0</div>
+            <div class="stat-foot">Sales minus expenses</div>
+            <div class="stat-progress"><span id="cashProgress"></span></div>
+          </article>
+          <article class="stat-card udhaar-stat">
+            <div class="stat-top"><span class="stat-icon">◎</span><span class="stat-label">PENDING UDHAAR</span><span class="stat-menu">•••</span></div>
+            <div class="stat-value" id="pendingUdhaar">₹0</div>
+            <div class="stat-foot"><span id="customerCount">0 customers</span> with outstanding balance</div>
+            <div class="udhaar-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </article>
+        </div>
+
+        <div class="lower-grid">
+          <section class="panel transactions-panel">
+            <div class="panel-heading"><div><h2>Recent transactions</h2><p>Your latest shop activity</p></div><button class="link-button" id="viewAllBtn">View all <span>→</span></button></div>
+            <div class="transaction-list" id="recentTransactions"><div class="empty-state"><span>▤</span><b>No transactions yet</b><p>Your recorded sales and expenses will appear here.</p></div></div>
+          </section>
+          <section class="panel quick-panel">
+            <div class="panel-heading"><div><h2>Quick actions</h2><p>Keep your hisaab up to date</p></div></div>
+            <button class="quick-action" data-kind="sale"><span class="quick-icon green">↗</span><span><b>Record a sale</b><small>Add money received</small></span><span class="quick-arrow">→</span></button>
+            <button class="quick-action" data-kind="expense"><span class="quick-icon orange">↙</span><span><b>Add an expense</b><small>Track shop spending</small></span><span class="quick-arrow">→</span></button>
+            <button class="quick-action" data-kind="udhaar"><span class="quick-icon purple">◎</span><span><b>Update udhaar</b><small>Manage customer credit</small></span><span class="quick-arrow">→</span></button>
+            <div class="tip-card"><span>✦</span><p><b>Small habit, big clarity.</b><br>Record every transaction to keep your daily hisaab accurate.</p></div>
+          </section>
+        </div>
+        <footer class="footer"><span>✦ DukaanDost AI</span><span>Made for the people who keep India moving.</span><span class="local-tag"><i></i> Data saved on this device</span></footer>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <!-- Command input and confirmation dialog -->
+  <div class="modal-backdrop" id="commandModal" aria-hidden="true">
+    <div class="modal command-modal" role="dialog" aria-modal="true" aria-labelledby="commandTitle">
+      <button class="modal-close" data-close="commandModal" aria-label="Close">×</button>
+      <div class="modal-symbol">✦</div>
+      <p class="eyebrow">DUKAANDOST ASSISTANT</p>
+      <h2 id="commandTitle">Tell me about your shop</h2>
+      <p class="modal-description">Type naturally in Hindi, Hinglish or English. Example: “Aaj 500 rupaye ki sales hui”.</p>
+      <form id="commandForm">
+        <label class="field-label" for="commandInput">YOUR COMMAND</label>
+        <div class="command-input-wrap"><input id="commandInput" autocomplete="off" placeholder="e.g. Aaj 500 rupaye ki sales hui" /><button type="submit" aria-label="Process command">→</button></div>
+      </form>
+      <div class="suggestion-row"><button data-command="Aaj 500 rupaye ki sales hui">＋ Record sale</button><button data-command="200 rupaye bijli bill expense">＋ Add expense</button><button data-command="Ramesh ko 300 rupaye udhaar diya">＋ Add udhaar</button></div>
+      <p class="privacy-note">✧ Your command is processed in this browser. No API key needed.</p>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="confirmModal" aria-hidden="true">
+    <div class="modal confirm-modal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+      <button class="modal-close" data-close="confirmModal" aria-label="Close">×</button>
+      <div class="confirm-badge" id="confirmBadge">↗</div>
+      <p class="eyebrow">PLEASE CONFIRM</p>
+      <h2 id="confirmTitle">Ready to record?</h2>
+      <p class="modal-description" id="confirmDescription">Please check the details before saving.</p>
+      <div class="parsed-summary" id="parsedSummary"></div>
+      <div class="confirm-actions"><button class="secondary-button" id="cancelConfirm">Not now</button><button class="primary-button" id="saveConfirm">Yes, save entry <span>→</span></button></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="entryModal" aria-hidden="true">
+    <div class="modal entry-modal" role="dialog" aria-modal="true" aria-labelledby="entryTitle">
+      <button class="modal-close" data-close="entryModal" aria-label="Close">×</button>
+      <p class="eyebrow">QUICK ENTRY</p><h2 id="entryTitle">Add a transaction</h2><p class="modal-description">Enter the details below. We'll ask you to confirm before saving.</p>
+      <form id="entryForm" class="entry-form">
+        <label class="field-label" for="entryKind">ENTRY TYPE</label>
+        <select id="entryKind"><option value="sale">Sale received</option><option value="expense">Shop expense</option><option value="udhaar">Customer udhaar given</option><option value="payment">Udhaar payment received</option></select>
+        <label class="field-label" for="entryAmount">AMOUNT (₹)</label><input id="entryAmount" type="number" min="1" step="0.01" required placeholder="e.g. 500" />
+        <label class="field-label" for="entryNote">DESCRIPTION</label><input id="entryNote" maxlength="80" placeholder="e.g. Grocery sale, electricity bill" />
+        <div id="customerField" class="hidden"><label class="field-label" for="entryCustomer">CUSTOMER NAME</label><input id="entryCustomer" maxlength="40" placeholder="e.g. Ramesh" /></div>
+        <button class="primary-button full-button" type="submit">Review entry <span>→</span></button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="settingsModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <button class="modal-close" data-close="settingsModal" aria-label="Close">×</button>
+      <p class="eyebrow">PREFERENCES</p><h2 id="settingsTitle">Demo settings</h2>
+      <p class="modal-description">This prototype stores transactions locally in this browser.</p>
+      <button class="secondary-button full-button" id="resetDemoBtn">Reset demo data</button>
+      <p class="privacy-note">Reset removes all transactions and customer balances from this browser only.</p>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
